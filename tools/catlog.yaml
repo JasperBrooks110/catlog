@@ -1,0 +1,53 @@
+identity:
+  name: "catlog"
+  author: "yebo"
+  label:
+    en_US: "catlog"
+    zh_Hans: "catlog"
+    pt_BR: "catlog"
+description:
+  human:
+    en_US: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+    zh_Hans: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+    pt_BR: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+  llm: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+parameters:
+  # - name: query
+  #   type: string
+  #   required: false
+  #   label:
+  #     en_US: Query string
+  #     zh_Hans: 查询语句
+  #     pt_BR: Query string
+  #   human_description:
+  #     en_US: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+  #     zh_Hans: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+  #     pt_BR: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+  #   llm_description: "实识上传的文件,提取文件的目录结构,并以 markdown 的形式输出"
+  #   form: llm
+  - name: files
+    type: files
+    required: false 
+    label:
+      en_US: Files
+      zh_Hans: 文件
+      pt_BR: Arquivos
+    human_description:
+      en_US: Upload files for processing
+      zh_Hans: 上传文件进行处理
+      pt_BR: Carregar arquivos para processamento
+    form: llm
+  - name: chat_model
+    type: model-selector
+    scope: llm
+    required: true
+    label:
+      en_US: llm 
+      zh_Hans: 大模型
+    human_description:
+      en_US: llm
+      zh_Hans: 大模型
+    form: form 
+extra:
+  python:
+    source: tools/catlog.py
